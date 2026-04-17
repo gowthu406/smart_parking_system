@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>User Registration - Smart Parking</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body class="login-page">
+  <div class="login-card">
+    <div class="brand">
+      <h1>Smart Parking Slot Management System</h1>
+      <p>Secure parking, multiple vehicles per user</p>
+    </div>
+
+    <form id="registerForm" method="POST" novalidate>
+      <div class="form-row">
+        <label for="name">Full name</label>
+        <input id="name" name="name" type="text" placeholder="John Doe" required>
+        <div class="error" id="nameError"></div>
+      </div>
+
+      <div class="form-row">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="you@example.com" required>
+        <div class="error" id="emailError"></div>
+      </div>
+
+      <div class="form-row phone-row">
+        <label for="phone">Phone</label>
+        <div class="phone-input">
+          <span class="prefix">+91</span>
+          <input id="phone" name="phone" type="tel" placeholder="9876543210" maxlength="10" required>
+        </div>
+        <div class="error" id="phoneError"></div>
+      </div>
+
+      <div class="form-row">
+        <label for="vehicle_type">Vehicle type</label>
+        <select id="vehicle_type" name="vehicle_type">
+          <option value="car">Car</option>
+          <option value="bike">Bike</option>
+          <option value="bus">Bus</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label for="vehicle">Vehicle number</label>
+        <input id="vehicle" name="vehicle" type="text" placeholder="AB12 CD3456" required>
+        <div class="error" id="vehicleError"></div>
+      </div>
+
+      <div class="form-row">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="Choose a password (min 6 chars)" required>
+        <div class="error" id="passwordError"></div>
+      </div>
+
+      <div class="form-row">
+        <label for="password_confirm">Confirm password</label>
+        <input id="password_confirm" name="password_confirm" type="password" placeholder="Confirm password" required>
+        <div class="error" id="passwordConfirmError"></div>
+      </div>
+
+      <div class="form-row">
+        <button class="primary" type="submit">Continue</button>
+      </div>
+
+      <div class="signin-link">Already registered? <a href="/signin">Sign in</a></div>
+    </form>
+  </div>
+
+  <script>
+    // Client-side validation for register form
+    const form = document.getElementById('registerForm');
+    form.addEventListener('submit', function(e){
+      let ok = true;
+
+      const name = document.getElementById('name');
+      const email = document.getElementById('email');
+      const phone = document.getElementById('phone');
+      const vehicle = document.getElementById('vehicle');
+
+      // Name: letters and spaces only
+      const nameRe = /^[A-Za-z ]+$/;
+      if(!nameRe.test(name.value.trim())){
+        document.getElementById('nameError').innerText = 'Please enter a valid name (letters and spaces only)';
+        ok = false;
+      } else {
+        document.getElementById('nameError').innerText = '';
+      }
+
+      // Email
+      const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if(!emailRe.test(email.value.trim())){
+        document.getElementById('emailError').innerText = 'Please enter a valid email address';
+        ok = false;
+      } else {
+        document.getElementById('emailError').innerText = '';
+      }
+
+      // Phone: exactly 10 digits
+      const phoneRe = /^\d{10}$/;
+      if(!phoneRe.test(phone.value.trim())){
+        document.getElementById('phoneError').innerText = 'Enter 10 digits (without +91)';
+        ok = false;
+      } else {
+        document.getElementById('phoneError').innerText = '';
+      }
+
+      // Vehicle number: non-empty
+      if(vehicle.value.trim().length < 3){
+        document.getElementById('vehicleError').innerText = 'Enter a valid vehicle number';
+        ok = false;
+      } else {
+        document.getElementById('vehicleError').innerText = '';
+      }
+
+      if(!ok){ e.preventDefault(); }
+      else {
+        // add full phone value with +91
+        const existing = document.querySelector('input[name="phone_full"]');
+        if(existing) existing.remove();
+        const hf = document.createElement('input'); hf.type = 'hidden'; hf.name = 'phone_full'; hf.value = '+91' + phone.value.trim();
+        form.appendChild(hf);
+      }
+    });
+
+    // Password check
+    const pw = document.getElementById('password');
+    const pwc = document.getElementById('password_confirm');
+    form.addEventListener('input', function(){
+      const a = pw.value || '';
+      const b = pwc.value || '';
+      if(a.length > 0 && a.length < 6){ document.getElementById('passwordError').innerText = 'Password must be at least 6 characters'; } else { document.getElementById('passwordError').innerText = ''; }
+      if(a && b && a !== b){ document.getElementById('passwordConfirmError').innerText = 'Passwords do not match'; } else { document.getElementById('passwordConfirmError').innerText = ''; }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sign In - Smart Parking</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body class="login-page">
+
+  <div class="login-card">
+    <div class="brand">
+      <h1>Welcome Back</h1>
+      <p>Sign in to manage your vehicles and bookings</p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flashes">
+          {% for cat, msg in messages %}
+            <div class="flash {{ cat }}">{{ msg }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <form id="signinForm" method="POST" novalidate>
+      <div class="form-row">
+        <label for="name">Full name</label>
+        <input id="name" name="name" type="text" placeholder="John Doe" required>
+        <div class="error" id="nameError"></div>
+      </div>
+
+      <div class="form-row phone-row">
+        <label for="phone">Phone</label>
+        <div class="phone-input">
+          <span class="prefix">+91</span>
+          <input id="phone" name="phone" type="tel" placeholder="9876543210" maxlength="10" required>
+        </div>
+        <div class="error" id="phoneError"></div>
+      </div>
+
+      <div class="form-row">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="Your account password" required>
+        <div class="error" id="passwordError"></div>
+      </div>
+
+      <div class="form-row">
+        <label for="vehicle">Vehicle number</label>
+        <input id="vehicle" name="vehicle" type="text" placeholder="AB12 CD3456" required>
+        <div class="error" id="vehicleError"></div>
+      </div>
+
+      <div class="form-row">
+        <button class="primary" type="submit">Sign In</button>
+      </div>
+
+      <div class="signin-link">New user? <a href="/login">Create account</a></div>
+    </form>
+  </div>
+
+  <script>
+    // Client-side validation for sign-in
+    const form = document.getElementById('signinForm');
+    form.addEventListener('submit', function(e){
+      let ok = true;
+      const name = document.getElementById('name');
+      const phone = document.getElementById('phone');
+      const vehicle = document.getElementById('vehicle');
+
+      const nameRe = /^[A-Za-z ]+$/;
+      if(!nameRe.test(name.value.trim())){
+        document.getElementById('nameError').innerText = 'Please enter a valid name (letters and spaces only)';
+        ok = false;
+      } else { document.getElementById('nameError').innerText = ''; }
+
+      const phoneRe = /^\d{10}$/;
+      if(!phoneRe.test(phone.value.trim())){
+        document.getElementById('phoneError').innerText = 'Enter 10 digits (without +91)';
+        ok = false;
+      } else { document.getElementById('phoneError').innerText = ''; }
+
+      if(vehicle.value.trim().length < 3){
+        document.getElementById('vehicleError').innerText = 'Enter a valid vehicle number';
+        ok = false;
+      } else { document.getElementById('vehicleError').innerText = ''; }
+
+      if(!ok){ e.preventDefault(); }
+      else {
+        const existing = document.querySelector('input[name="phone_full"]');
+        if(existing) existing.remove();
+        const hf = document.createElement('input'); hf.type = 'hidden'; hf.name = 'phone_full'; hf.value = '+91' + phone.value.trim();
+        form.appendChild(hf);
+      }
+    });
+
+    // simple password check presence
+    form.addEventListener('input', function(){
+      const pw = document.getElementById('password');
+      if(pw && pw.value.trim().length < 6){ document.getElementById('passwordError').innerText = 'Enter at least 6 characters'; } else { document.getElementById('passwordError').innerText = ''; }
+    });
+  </script>
+
+</body>
+</html>

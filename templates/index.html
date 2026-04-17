@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart Parking Slot Management System</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <meta http-equiv="refresh" content="10">
+</head>
+<body>
+
+<h1>🅿️ Smart Parking Slot Management System</h1>
+
+<div class="top-nav">
+  {% if session.user_email %}
+    <div class="user-info">Hello, {{ session.user_name }} &nbsp;•&nbsp; <a href="/profile">Profile</a> &nbsp;•&nbsp; <a href="/logout">Logout</a></div>
+  {% else %}
+    <div class="user-info"><a href="/login">Register</a> &nbsp;•&nbsp; <a href="/signin">Sign in</a></div>
+  {% endif %}
+</div>
+
+<div class="parking-ground">
+
+  <!-- ================= BUS PARKING ================= -->
+  <div class="section">
+    <h2>🚌 Bus Parking (20 Slots)</h2>
+
+    <div class="parking-row bus-row">
+      {% for s in slots if s.slot_type == 'bus' %}
+        <div class="slot bus {{ s.status }}" data-slot="{{ s.slot_id }}">
+          <div class="slot-id">{{ s.slot_id }}</div>
+          {% if s.status == 'available' %}
+            {% if session.get('vehicle_type') and session.get('vehicle_type') != s.slot_type %}
+              <span class="muted">Not for your vehicle</span>
+            {% else %}
+              <a class="btn" href="/park?slot={{ s.slot_id }}">Park</a>
+            {% endif %}
+          {% else %}
+            <div class="time-badge">⏱ <span class="minutes">{{ s.minutes }}</span> min</div>
+            <a class="btn exit" href="/exit/{{ s.slot_id }}">Exit</a>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- ================= BIKE PARKING ================= -->
+  <div class="section">
+    <h2>🚲 Bike Parking (30 Slots)</h2>
+
+    <div class="parking-row bike-row">
+      {% for s in slots if s.slot_type == 'bike' %}
+        <div class="slot bike {{ s.status }}" data-slot="{{ s.slot_id }}">
+          <div class="slot-id">{{ s.slot_id }}</div>
+          {% if s.status == 'available' %}
+            {% if session.get('vehicle_type') and session.get('vehicle_type') != s.slot_type %}
+              <span class="muted">Not for your vehicle</span>
+            {% else %}
+              <a class="btn" href="/park?slot={{ s.slot_id }}">Park</a>
+            {% endif %}
+          {% else %}
+            <div class="time-badge">⏱ <span class="minutes">{{ s.minutes }}</span> min</div>
+            <a class="btn exit" href="/exit/{{ s.slot_id }}">Exit</a>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- ================= CAR PARKING ================= -->
+  <div class="section">
+    <h2>🚗 Car Parking (35 Slots)</h2>
+
+    <div class="parking-row car-row">
+      {% for s in slots if s.slot_type == 'car' %}
+        <div class="slot car {{ s.status }}" data-slot="{{ s.slot_id }}">
+          <div class="slot-id">{{ s.slot_id }}</div>
+          {% if s.status == 'available' %}
+            {% if session.get('vehicle_type') and session.get('vehicle_type') != s.slot_type %}
+              <span class="muted">Not for your vehicle</span>
+            {% else %}
+              <a class="btn" href="/park?slot={{ s.slot_id }}">Park</a>
+            {% endif %}
+          {% else %}
+            <div class="time-badge">⏱ <span class="minutes">{{ s.minutes }}</span> min</div>
+            <a class="btn exit" href="/exit/{{ s.slot_id }}">Exit</a>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+</div>
+
+  <!-- modal placeholder (shown when server flashes messages) -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div id="app-modal" class="modal show">
+        <div class="modal-card">
+          <button class="modal-close" onclick="closeModal()">✕</button>
+          {% for cat, msg in messages %}
+            <div class="modal-body">
+              <div class="modal-icon">{% if cat == 'info' %}✅{% else %}⚠️{% endif %}</div>
+              <div class="modal-content">
+                <p>{{ msg }}</p>
+              </div>
+            </div>
+          {% endfor %}
+          <div class="modal-actions">
+            <button class="primary" onclick="closeModal()">Okay</button>
+          </div>
+        </div>
+      </div>
+      <script>
+        function closeModal(){
+          const m = document.getElementById('app-modal'); if(m) m.style.display='none';
+        }
+        // auto-hide after 3.5s
+        setTimeout(closeModal, 3500);
+      </script>
+    {% endif %}
+  {% endwith %}
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Parking History</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body>
+  <h1>Parking History</h1>
+  <div style="max-width:1000px; margin:18px auto; padding:14px;">
+    <a class="btn" href="/dashboard">Back to Dashboard</a>
+    <a class="btn" href="/history/export" style="margin-left:8px;">Export CSV</a>
+    <table style="width:100%; margin-top:12px; border-collapse:collapse;">
+      <thead>
+        <tr style="text-align:left; border-bottom:2px solid #eee;">
+          <th style="padding:8px">Slot</th>
+          <th style="padding:8px">Vehicle</th>
+          <th style="padding:8px">Type</th>
+          <th style="padding:8px">Entry Time</th>
+          <th style="padding:8px">Exit Time</th>
+          <th style="padding:8px">Duration (min)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in history %}
+          <tr style="border-bottom:1px solid #fafafa;">
+            <td style="padding:8px">{{ s[0] }}</td>
+            <td style="padding:8px">{{ s[1] or '-' }}</td>
+            <td style="padding:8px">{{ s[2] or '-' }}</td>
+            <td style="padding:8px">{{ s[3] or '-' }}</td>
+            <td style="padding:8px">{{ s[4] or '-' }}</td>
+            <td style="padding:8px">{{ s[5] if s[5] is not none else '-' }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="6" style="padding:16px; color:#666">No history found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

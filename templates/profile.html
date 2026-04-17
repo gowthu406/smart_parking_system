@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Profile - Smart Parking</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>👤 Profile</h1>
+
+<div class="form-box">
+  <h2>{{ name }}</h2>
+  <p><strong>Email:</strong> {{ email }}</p>
+  <p><strong>Phone:</strong> +91 {{ phone }}</p>
+
+  <h3>Your Vehicles</h3>
+  <ul>
+    {% for vno, vtype in vehicles %}
+      <li>{{ vtype|title }} - {{ vno }}</li>
+    {% else %}
+      <li>No vehicles added yet.</li>
+    {% endfor %}
+  </ul>
+
+  <h3>Add Vehicle</h3>
+  <form method="POST">
+    <select name="vehicle_type" required>
+      <option value="car">Car</option>
+      <option value="bike">Bike</option>
+      <option value="bus">Bus</option>
+    </select>
+    <input type="text" name="vehicle" placeholder="Vehicle Number" required>
+    <button type="submit">Add Vehicle</button>
+  </form>
+
+  <p><a href="/dashboard">Back to dashboard</a> · <a href="/logout">Logout</a></p>
+</div>
+
+</body>
+</html>

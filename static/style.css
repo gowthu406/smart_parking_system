@@ -1,0 +1,287 @@
+/* ===== PAGE ===== */
+body {
+  --bg:#f6f7fb;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --primary:#2b7cff;
+  --accent:#10b981;
+  --danger:#e74c3c;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, #f3f4f6 0%, #eef2ff 100%);
+  color: #0b1220;
+  text-align: center;
+  padding: 28px;
+}
+
+h1 {
+  margin-bottom: 28px;
+  font-size: 28px;
+  letter-spacing: -0.2px;
+  color: #072048;
+}
+
+.section {
+  margin-bottom: 40px;
+}
+
+/* ===== GLOBAL COMPONENTS ===== */
+.form-box, .card { background: var(--card); border-radius:12px; padding:18px; box-shadow: 0 8px 30px rgba(16,24,40,0.06); }
+.small{ font-size:13px; color:var(--muted) }
+
+/* consistent button styles */
+.btn, .primary, button {
+  display:inline-block; vertical-align:middle; cursor:pointer;
+  border:0; padding:10px 14px; border-radius:8px; font-weight:600;
+}
+.btn{ background: #fff; color:#08122a; box-shadow: 0 2px 6px rgba(2,6,23,0.06); border:1px solid #e8eefc }
+.primary{ background: var(--primary); color:#fff }
+.primary:hover{ filter:brightness(0.98); }
+.exit{ background: var(--danger); color:#fff }
+
+/* flash messages */
+.flashes { margin:8px 0 14px 0 }
+.flash { padding:10px 12px; border-radius:8px; font-size:14px; margin-bottom:8px }
+.flash.info { background:#eef2ff; color:#084298; border:1px solid #dbeafe }
+.flash.error { background:#fff1f2; color:#991b1b; border:1px solid #fecaca }
+
+/* improve time-badge */
+.time-badge{ background: rgba(0,0,0,0.7); color:#fff; padding:3px 6px; font-size:11px; border-radius:6px }
+
+/* ===== LOGIN PAGE STYLES ===== */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start; /* push card slightly down so page scrolls */
+  justify-content: center;
+  padding-top: 80px; /* space from top to make card start lower */
+  background-image: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url('https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=1400&q=80');
+  background-size: cover;
+  background-position: center;
+}
+
+.login-card {
+  width: 760px;
+  max-width: calc(100% - 40px);
+  background: rgba(255,255,255,0.98);
+  padding: 26px 26px 20px 26px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  color: #222;
+}
+
+.login-card .brand {
+  text-align: left;
+  margin-bottom: 12px;
+}
+.login-card .brand h1{ margin:0; font-size:28px; font-weight:800; letter-spacing:-0.6px }
+.login-card .brand p{ margin:6px 0 0 0; color:#666; font-size:13px }
+
+.login-card label { display:block; text-align:left; font-size:12px; margin-bottom:6px; color:#333 }
+.login-card input[type="text"], .login-card input[type="email"], .login-card input[type="tel"], .login-card select {
+  width:100%;
+  padding:10px 12px;
+  border-radius:6px;
+  border:1px solid #dcdcdc;
+  margin-bottom:8px;
+  font-size:14px;
+}
+
+.login-card .form-row { margin-bottom:12px; text-align:left }
+.login-card .phone-row .phone-input{ display:flex; gap:8px; align-items:center }
+.login-card .phone-input .prefix{ background:#f0f0f0; padding:10px 12px; border-radius:6px; border:1px solid #dcdcdc; color:#333 }
+.login-card .phone-input input{ flex:1 }
+
+.login-card .primary{ width:100%; padding:11px 14px; border-radius:8px; background:#2b7cff; color:white; border:none; font-size:15px; cursor:pointer }
+.login-card .primary:hover{ background:#1366e6 }
+
+.login-card .error{ color:#d32f2f; font-size:12px; min-height:16px }
+.login-card .signin-link{ text-align:center; font-size:13px; color:#555; margin-top:8px }
+.login-card .signin-link a{ color:#2b7cff; text-decoration:none }
+
+/* small screens tweak */
+@media (max-width:900px){
+  .login-card{ width: 92%; padding:18px }
+}
+
+@media (max-width:480px){
+  .login-card{ padding:14px }
+}
+
+/* ===== PARK PAGE ===== */
+.park-page{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: linear-gradient(180deg,#0f172a 0%, #1e293b 60%);
+  padding: 30px;
+}
+.park-card{
+  width:760px;
+  max-width:calc(100% - 40px);
+  background: linear-gradient(180deg, #ffffff, #fbfbfd);
+  border-radius:12px;
+  box-shadow: 0 12px 40px rgba(2,6,23,0.6);
+  display:grid;
+  grid-template-columns: 1fr 320px;
+  gap:20px;
+  padding:22px;
+  color:#222;
+}
+.park-header{ display:flex; gap:16px; align-items:center }
+.slot-bubble{
+  width:84px; height:84px; border-radius:12px; background:#2b7cff; display:flex; align-items:center; justify-content:center; color:white; font-weight:700; font-size:18px;
+}
+.slot-bubble.occupied{ background:#e74c3c }
+.slot-info h2{ margin:0; font-size:20px }
+.slot-info .meta{ color:#666; font-size:13px; margin-top:6px }
+
+.park-form{ padding:6px 0 }
+.park-form .form-row{ margin-bottom:12px }
+.park-form label{ display:block; font-size:13px; margin-bottom:6px; color:#333 }
+.park-form input[type="text"], .park-form input[type="email"], .park-form input[type="tel"], .park-form select {
+  width:100%; padding:10px 12px; border-radius:8px; border:1px solid #e6e6ee; font-size:14px;
+}
+.park-form .phone-row .phone-input{ display:flex; gap:8px; align-items:center }
+.park-form .phone-input .prefix{ background:#f5f6fb; padding:10px 12px; border-radius:8px; border:1px solid #e6e6ee }
+.park-form .primary{ background:#10b981; color:white; border:none; padding:12px 14px; border-radius:8px; width:100%; font-size:15px }
+.park-form .primary:hover{ background:#059669 }
+
+.preview{ padding:12px; border-left:1px solid #f0f0f6 }
+.preview h4{ margin:0 0 12px 0 }
+.preview-line{ margin-bottom:8px; color:#333 }
+.muted{ color:#777 }
+.small{ font-size:13px }
+
+@media (max-width:820px){
+  .park-card{ grid-template-columns: 1fr; }
+  .preview{ border-left:none; border-top:1px solid #f0f0f6; padding-top:16px }
+}
+
+/* ===== MODAL (GLOBAL) ===== */
+.modal{
+  position: fixed; left:0; right:0; top:0; bottom:0; display:flex; align-items:center; justify-content:center; background: rgba(3,7,18,0.4); z-index:9999; padding:20px;
+}
+.modal-card{ background:var(--card); padding:18px; border-radius:12px; width:420px; max-width:100%; box-shadow:0 18px 60px rgba(2,6,23,0.5); position:relative }
+.modal-body{ display:flex; gap:14px; align-items:center }
+.modal-icon{ font-size:34px }
+.modal-content p{ margin:0; font-size:16px; color:#072048 }
+.modal-actions{ text-align:right; margin-top:14px }
+.modal-close{ position:absolute; right:10px; top:8px; border:0; background:transparent; font-size:18px; cursor:pointer }
+
+/* visually match site buttons inside modal */
+.modal .primary{ background:var(--primary); padding:8px 12px; border-radius:8px }
+
+/* modal animations */
+.modal.show { animation: fadeIn 260ms ease both; }
+.modal-card { transform-origin: center; animation: scaleIn 260ms cubic-bezier(.2,.9,.2,1) both; }
+
+@keyframes fadeIn {
+  from { opacity: 0 }
+  to   { opacity: 1 }
+}
+@keyframes scaleIn {
+  from { transform: translateY(-8px) scale(0.96); opacity: 0 }
+  to   { transform: translateY(0) scale(1); opacity: 1 }
+}
+
+/* ===== PARKING GROUND ===== */
+.parking-ground {
+  background: linear-gradient(180deg,#eef2ff 0%, #f8fafc 100%);
+  padding: 28px;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(2,6,23,0.06);
+}
+
+/* ===== SLOT ===== */
+
+.slot {
+  border-radius: 10px;
+  padding: 8px;
+  color: white;
+  font-size: 13px;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.06);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align:center;
+  position: relative;
+}
+
+/* ===== SLOT SIZES ===== */
+.bus  { width: 96px; height: 78px; }
+.bike { width: 64px; height: 52px; }
+.car  { width: 110px; height: 78px; }
+
+/* ===== STATUS ===== */
+.available { background: linear-gradient(180deg,#16a34a,#059669); }
+.occupied  { background: linear-gradient(180deg,#ef4444,#dc2626); }
+
+/* ===== BUTTONS ===== */
+.btn {
+  background: white;
+  color: black;
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.exit {
+  background: #f59e0b;
+}
+
+/* ===== TIME BADGE ===== */
+.time-badge {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: rgba(0,0,0,0.6);
+  font-size: 11px;
+  padding: 4px 6px;
+  border-radius: 6px;
+}
+
+/* ===== PARKING ROW ===== */
+.parking-row {
+  display: grid;
+  gap: 12px;
+  justify-content: center;
+  justify-items: center;
+}
+
+/* specific row grid templates to keep slots nicely spaced */
+.bus-row  { grid-template-columns: repeat(10, 96px); }
+.bike-row { grid-template-columns: repeat(10, 64px); }
+.car-row  { grid-template-columns: repeat(7, 110px); }
+
+/* subtle directional markers on roads (faint) */
+
+/* ===== OCCUPIED SLOT BIG VEHICLE ICONS ===== */
+/* center a large vehicle emoji over occupied slots */
+.slot.occupied::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: rgba(0,0,0,0.85);
+  opacity: 0.95;
+  pointer-events: none;
+  z-index: 1;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.5));
+}
+
+/* different sizes for each vehicle type */
+.slot.bus.occupied::after  { content: "🚌"; font-size: 36px; }
+.slot.bike.occupied::after { content: "🚲"; font-size: 28px; }
+.slot.car.occupied::after  { content: "🚗"; font-size: 34px; }
+
+/* make sure slot inner content sits above the icon */
+.slot > * { position: relative; z-index: 2; }
+
+/* slightly emphasize occupied slots with a subtle red glow */
+.slot.occupied { box-shadow: 0 2px 6px rgba(0,0,0,0.18), 0 0 0 4px rgba(231,76,60,0.06) inset; }

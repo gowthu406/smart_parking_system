@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Exit — Smart Parking</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body>
+  <div class="center-page">
+    <div class="card">
+      <h2>✅ Vehicle Exited</h2>
+      <p>Thank you — your vehicle has exited. You will be redirected to the login page shortly.</p>
+      <div style="margin-top:16px; display:flex; gap:8px;">
+        <form action="/logout" method="get">
+          <button class="primary" type="submit">Log out now</button>
+        </form>
+        <a class="btn" href="/dashboard">Back to Dashboard</a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

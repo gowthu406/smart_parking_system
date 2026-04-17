@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Park Vehicle</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body class="park-page">
+
+  <div class="park-card">
+    <div class="park-header">
+      <div class="slot-bubble {{ 'occupied' if slots and slots|length and false else '' }}">{{ slot_id }}</div>
+      <div class="slot-info">
+        <h2>Reserve Slot</h2>
+        <div class="meta">Slot: <strong>{{ slot_id }}</strong></div>
+        <div class="meta">Time: <span id="now">--:--:--</span></div>
+      </div>
+    </div>
+
+    <form id="parkForm" method="POST" class="park-form">
+      <input type="hidden" name="slot_id" value="{{ slot_id }}">
+
+        {% if slot_type %}
+          <div class="form-row small muted">Slot type: <strong>{{ slot_type|title }}</strong></div>
+        {% endif %}
+      {% if session.user_email %}
+        <div class="form-row">Booking as <strong>{{ session.user_name }}</strong> &nbsp; <small>(+91 {{ session.user_phone }})</small></div>
+
+        <div class="form-row">
+          <label for="vehicle_type">Vehicle type</label>
+          <select name="vehicle_type" id="vehicle_type">
+            <option value="">-- select type --</option>
+            <option value="car" {% if session.get('vehicle_type')=='car' %}selected{% endif %}>Car</option>
+            <option value="bike" {% if session.get('vehicle_type')=='bike' %}selected{% endif %}>Bike</option>
+            <option value="bus" {% if session.get('vehicle_type')=='bus' %}selected{% endif %}>Bus</option>
+          </select>
+        </div>
+
+        {% if vehicles and vehicles|length > 0 %}
+          <div class="form-row">
+            <label for="vehicle_select">Choose a saved vehicle</label>
+            <select name="vehicle_select" id="vehicle_select">
+              <option value="">-- select vehicle --</option>
+              {% for vno, vtype in vehicles %}
+                <option value="{{ vno }}" data-type="{{ vtype }}">{{ vno }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="form-row small muted">Or enter a new vehicle number below</div>
+        {% endif %}
+
+        <div class="form-row">
+          <label for="vehicle">Vehicle number</label>
+          <input type="text" name="vehicle" id="vehicle" placeholder="Enter vehicle number (e.g., KA01AB1234)">
+        </div>
+
+      {% else %}
+        <div class="form-row">
+          <label for="vehicle">Vehicle number</label>
+          <input type="text" name="vehicle" id="vehicle" placeholder="Vehicle Number Plate" required>
+        </div>
+        <div class="form-row">
+          <label for="name">Owner name</label>
+          <input type="text" name="name" id="name" placeholder="Owner Name" required>
+        </div>
+        <div class="form-row">
+          <label for="email">Owner email</label>
+          <input type="email" name="email" id="email" placeholder="Owner Email" required>
+        </div>
+        <div class="form-row phone-row">
+          <label for="phone">Phone</label>
+          <div class="phone-input">
+            <span class="prefix">+91</span>
+            <input type="tel" name="phone" id="phone" placeholder="10-digit phone" pattern="[0-9]{10}" required>
+          </div>
+        </div>
+      {% endif %}
+
+      <div class="form-row">
+        <button class="primary" id="confirmBtn" type="submit">Confirm Parking</button>
+        <div id="typeMessage" class="muted small" style="margin-top:6px; display:none"></div>
+      </div>
+    </form>
+
+    <div class="preview">
+      <h4>Preview</h4>
+      <div class="preview-line">User: <span id="pv-user">{% if session.user_name %}{{ session.user_name }}{% else %}-{% endif %}</span></div>
+      <div class="preview-line">Vehicle: <span id="pv-vehicle">-</span></div>
+      <div class="preview-line">Slot: <strong>{{ slot_id }}</strong></div>
+    </div>
+  </div>
+
+  <script>
+    // live clock
+    function updateClock(){
+      const el = document.getElementById('now');
+      if(!el) return;
+      const d = new Date();
+      el.innerText = d.toLocaleTimeString();
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // preview updates
+    const vehicleInput = document.getElementById('vehicle');
+    const pvVehicle = document.getElementById('pv-vehicle');
+    const pvUser = document.getElementById('pv-user');
+    const vehicleSelect = document.getElementById('vehicle_select');
+    const vehicleType = document.getElementById('vehicle_type');
+    const typeMessage = document.getElementById('typeMessage');
+
+    function refreshPreview(){
+      let v = '';
+      if(vehicleSelect && vehicleSelect.value){ v = vehicleSelect.value; }
+      if(vehicleInput && vehicleInput.value){ v = vehicleInput.value; }
+      pvVehicle.innerText = v || '-';
+    }
+
+    if(vehicleInput) vehicleInput.addEventListener('input', refreshPreview);
+    if(vehicleSelect) vehicleSelect.addEventListener('change', function(){
+      // when a saved vehicle chosen, populate preview and clear input
+      if(this.value){ if(vehicleInput) vehicleInput.value = this.value; }
+      // if saved vehicle has data-type, set vehicle_type select
+      const opt = this.options[this.selectedIndex];
+      if(opt && opt.dataset && opt.dataset.type){
+        if(vehicleType) vehicleType.value = opt.dataset.type;
+      }
+      refreshPreview();
+      validateType();
+    });
+
+    if(vehicleType) vehicleType.addEventListener('change', validateType);
+
+    function validateType(){
+      // if slot_type is provided, ensure chosen type matches
+      const st = '{{ slot_type or "" }}';
+      if(!st) { if(typeMessage) typeMessage.style.display='none'; document.getElementById('confirmBtn').disabled=false; return; }
+      const chosen = vehicleType ? vehicleType.value : '';
+      const btn = document.getElementById('confirmBtn');
+      if(chosen && chosen !== '' && chosen !== st){
+        if(btn) btn.disabled = true;
+        if(typeMessage){ typeMessage.style.display='block'; typeMessage.innerText = `This slot is for ${st.toUpperCase()} only. Your selected vehicle type is ${chosen.toUpperCase()}.`; }
+      } else {
+        if(btn) btn.disabled = false;
+        if(typeMessage) typeMessage.style.display='none';
+      }
+    }
+
+    // prefill preview user if session available
+    (function(){
+      const userEl = document.getElementById('pv-user');
+      if(userEl && userEl.innerText.trim()==='-'){ userEl.innerText = '{{ session.user_name if session.user_name else "-" }}'; }
+    })();
+
+  </script>
+
+  <!-- confirmation modal -->
+  <div id="confirm-modal" class="modal" style="display:none">
+    <div class="modal-card">
+      <button class="modal-close" onclick="hideConfirm()">✕</button>
+      <div class="modal-body">
+        <div class="modal-icon">🔒</div>
+        <div class="modal-content">
+          <p>Confirm parking vehicle <strong id="cm-vehicle">-</strong> into slot <strong id="cm-slot">{{ slot_id }}</strong>?</p>
+          <div class="small muted">Make sure the vehicle number is correct before confirming.</div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn" onclick="hideConfirm()">Cancel</button>
+        <button class="primary" id="cm-confirm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // intercept form submit to show confirmation modal
+    const parkForm = document.getElementById('parkForm');
+    const confirmModal = document.getElementById('confirm-modal');
+    const cmVehicle = document.getElementById('cm-vehicle');
+    const cmSlot = document.getElementById('cm-slot');
+    const cmConfirm = document.getElementById('cm-confirm');
+
+    function showConfirm(){ confirmModal.style.display = 'flex'; confirmModal.classList.add('show'); }
+    function hideConfirm(){ confirmModal.style.display = 'none'; confirmModal.classList.remove('show'); }
+
+    parkForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      const v = (document.getElementById('vehicle') && document.getElementById('vehicle').value) || (document.getElementById('vehicle_select') && document.getElementById('vehicle_select').value) || '';
+      cmVehicle.innerText = v || '-';
+      showConfirm();
+    });
+
+    cmConfirm.addEventListener('click', function(){ hideConfirm(); parkForm.submit(); });
+  </script>
+
+</body>
+</html>

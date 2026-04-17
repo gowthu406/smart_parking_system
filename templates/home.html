@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Smart Parking Slot Management System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  <style>
+    .hero{display:flex;align-items:center;justify-content:space-between;gap:32px;padding:48px 64px;background:linear-gradient(135deg,#f6f8ff,#eef7f9);min-height:60vh}
+    .hero-left{max-width:620px}
+    .site-title{font-family:'Montserrat',sans-serif;font-size:40px;letter-spacing:0.6px;color:#0a2540;margin:0}
+    .site-sub{font-family:'Roboto',sans-serif;color:#15425b;margin:12px 0 20px;font-size:18px}
+    .features{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+    .feature{background:white;padding:14px;border-radius:10px;box-shadow:0 6px 20px rgba(10,20,40,0.06)}
+    .cta{margin-top:22px}
+    .btn-cta{background:#0b6fb7;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:600}
+
+    .hero-right{position:relative;width:420px;height:280px}
+    .road{position:absolute;left:0;right:0;top:40px;height:200px;background:linear-gradient(180deg,#fff,#f8fbff);border-radius:12px;box-shadow:0 10px 40px rgba(8,20,40,0.06);overflow:hidden}
+    .vehicle{position:absolute;left:-140px;will-change:transform;animation-name:drive;animation-timing-function:linear;animation-iteration-count:infinite}
+    .vehicle.car{width:120px;height:auto;top:22px;animation-duration:6s}
+    .vehicle.bike{width:80px;height:auto;top:72px;animation-duration:4.6s}
+    .vehicle.bus{width:160px;height:auto;top:112px;animation-duration:8s}
+    @keyframes drive{0%{transform:translateX(-40%)}50%{transform:translateX(120%)}100%{transform:translateX(240%)}}
+
+    .poem{padding:24px 64px 64px;color:#083048;text-align:center;font-family:'Roboto',sans-serif}
+    .poem h3{font-weight:600;margin-bottom:8px}
+    .poem p{opacity:0.85}
+
+    @media(max-width:800px){.hero{flex-direction:column;padding:28px}.hero-right{width:100%;height:200px}}
+    /* modal styles */
+    .modal-overlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(6,12,20,0.45);z-index:1200}
+    .modal-box{background:#fff;padding:20px 20px;border-radius:12px;max-width:420px;width:92%;box-shadow:0 10px 40px rgba(8,20,40,0.12)}
+    .modal-content h3{margin:0;color:#0b2940;font-family:'Montserrat',sans-serif}
+  </style>
+</head>
+<body>
+
+  <header style="padding:18px 48px;background:#fff;border-bottom:1px solid #eef6fb;display:flex;align-items:center;justify-content:space-between">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div style="font-size:22px;font-weight:800;color:#0a2540;font-family:'Montserrat'">Smart Parking Slot Management System</div>
+    </div>
+    <nav style="font-family:Roboto"><a href="/login">Register</a> &nbsp;•&nbsp; <a href="/signin">Sign in</a> &nbsp;•&nbsp; <a href="/dashboard">Dashboard</a></nav>
+  </header>
+
+  <main>
+    {%- with messages = get_flashed_messages(with_categories=true) -%}
+      {%- if messages -%}
+        <div class="modal-overlay" id="flashModal">
+          <div class="modal-box">
+            <div class="modal-content">
+              <h3>{{ messages[0][1] }}</h3>
+            </div>
+            <div style="text-align:right;margin-top:12px">
+              <button id="modalClose" class="btn-cta" style="background:#6c757d">Close</button>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+    {%- endwith -%}
+
+    <section class="hero">
+      <div class="hero-left">
+        <h1 class="site-title">Smart Parking Slot Management System</h1>
+        <div class="site-sub">Reserve, monitor and manage parking slots simply — for buses, cars and bikes. Real-time availability, easy booking and clear billing.</div>
+
+        <div class="features">
+          <div class="feature"><strong>Visual slots</strong><div class="small muted">Grid view of bus/car/bike slots</div></div>
+          <div class="feature"><strong>Secure accounts</strong><div class="small muted">Register with phone & password</div></div>
+          <div class="feature"><strong>Safe booking</strong><div class="small muted">Server-side checks to avoid double-booking</div></div>
+          <div class="feature"><strong>Session logs</strong><div class="small muted">Login/logout session ledger</div></div>
+        </div>
+
+        <div class="cta"><a class="btn-cta" href="/dashboard">Open Dashboard</a></div>
+      </div>
+
+      <div class="hero-right">
+        <div class="road">
+          <img class="vehicle car" src="/static/images/car.svg" alt="car" style="left:-120px;animation-delay:0s">
+          <img class="vehicle bike" src="/static/images/bike.svg" alt="bike" style="left:-160px;animation-delay:1.2s">
+          <img class="vehicle bus" src="/static/images/bus.svg" alt="bus" style="left:-260px;animation-delay:0.6s">
+        </div>
+      </div>
+    </section>
+
+    <section class="poem">
+      <h3>For smoother roads and calmer commutes</h3>
+      <p>“Where spaces meet the wheels of time, we guide your park — easing traffic, saving lives, and giving you back a minute or two.”</p>
+    </section>
+  </main>
+
+  <script>
+    // Modal handling for flashed messages
+    document.addEventListener('DOMContentLoaded', function(){
+      var modal = document.getElementById('flashModal');
+      if(modal){
+        modal.style.display = 'flex';
+        var btn = document.getElementById('modalClose');
+        btn.addEventListener('click', function(){ modal.style.display = 'none'; });
+        // dismiss on overlay click
+        modal.addEventListener('click', function(e){ if(e.target===modal) modal.style.display='none'; });
+      }
+    });
+  </script>
+
+
+</body>
+</html>
